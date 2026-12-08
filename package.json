@@ -1,0 +1,12 @@
+{
+  "name": "fm-save-editor",
+  "private": true,
+  "description": "Save editor for Yu-Gi-Oh! Forbidden Memories (PS1). The site itself needs no build step; this file is only for the automated tests.",
+  "scripts": {
+    "test": "playwright test",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

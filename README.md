@@ -1,5 +1,7 @@
 # Yu-Gi-Oh! Forbidden Memories Save Editor
 
+[![Tests](https://github.com/ShuaLyons/fm-save-editor/actions/workflows/tests.yml/badge.svg)](https://github.com/ShuaLyons/fm-save-editor/actions/workflows/tests.yml)
+
 A free, open-source save editor for **Yu-Gi-Oh! Forbidden Memories** (PS1 / PlayStation, US, European and Japanese versions) that runs entirely in your web browser. Change your deck, the cards in your trunk, and your starchips, then load the edited save in your emulator.
 
 **Use it here:** https://shualyons.github.io/fm-save-editor/
@@ -84,6 +86,20 @@ The game keeps its save data in a 0x680-byte block that it writes to the memory 
 | `+0x5E0` | 4 bytes | Starchips |
 
 Three regions of the block are sealed with a CRC-16 and a run of pseudo-random words generated from it. When it loads a save, the game recomputes the seal and treats the save as corrupt if anything differs. The editor reseals both copies every time it saves.
+
+## Automated tests
+
+Automated end-to-end tests in the `tests` folder open the page in a real browser (desktop and phone sizes), open generated memory cards, make edits, save, and check the downloaded file with a separate checker written independently of the app. They also check that bad files are refused, that code hidden in save names never runs, and that the page never contacts other websites. The full [test plan](docs/TEST_PLAN.md) and [test report](docs/TEST_REPORT.md) are in the `docs` folder.
+
+They run automatically on GitHub after every push (see the **Actions** tab). To run them yourself, install [Node.js](https://nodejs.org), then in this folder:
+
+```
+npm install
+npx playwright install chromium
+npm test
+```
+
+The site itself has no build step; `package.json` is only for the tests.
 
 ## Credits
 
